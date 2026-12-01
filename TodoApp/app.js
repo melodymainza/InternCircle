@@ -53,7 +53,7 @@ const deleteTask = (index) => {
     saveTasks();
 };
 
-// Edit a task
+
 const editTask = (index) => {
     const taskInput = document.getElementById('taskInput');
 

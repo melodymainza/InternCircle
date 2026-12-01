@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Pricing table</title>
+    <style>
+        :root {
+            --radius: 8px;
+            --muted: #666;
+            --accent: linear-gradient(180deg, #ff6f61 0%, #ff5252 100%);
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: 'Times New Roman', Times, serif;
+            background-color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 32px 18px;
+        }
+        .wrap {
+            max-width: 1100px;
+            width: 100%;
+        }
+        .head {
+            font-size: 1.2rem;
+            text-align: center;
+            margin: 0;
+            color: #333;
+        }
+
+        .billing {
+            display: inline-flex;
+            gap: 4px;
+            padding: 4px;
+            border: 1px solid #e0e0e0;
+            border-radius: 999px;
+            margin-top: 8px;
+        }
+        .billing button {
+            font: inherit;
+            font-size: 1rem;
+            border: 0;
+            background: transparent;
+            padding: 8px 18px;
+            border-radius: 999px;
+            cursor: pointer;
+            color: #333;
+        }
+        .billing button[aria-pressed="true"] {
+            background: #333;
+            color: #fff;
+        }
+        .billing button:focus-visible,
+        .cta:focus-visible {
+            outline: 3px solid #ff5252;
+            outline-offset: 2px;
+        }
+
+        .grid {
+            display: grid;
+            gap: 18px;
+            margin-top: 32px;
+        }
+        @media (min-width: 840px) {
+            .grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 32px;
+            }
+        }
+        .card {
+            position: relative;
+            background: linear-gradient(180deg, #fff 0%, #f9f9f9 100%);
+            padding: 24px 22px;
+            border-radius: var(--radius);
+            transition: all 0.3s ease-in-out;
+            border: 1px solid #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            isolation: isolate;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            opacity: 0.85;
+        }
+        .card.selected {
+            border-color: #ff5252;
+            box-shadow: 0 0 0 2px #ff5252;
+        }
+        .badge {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: var(--accent);
+            color: black;
+            font-weight: 700;
+            padding: 4px 8px;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            border-bottom-left-radius: 4px;
+        }
+        .plan {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--muted);
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+        .price {
+            display: flex;
+            align-items: flex-end;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+        .price .amount {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #333;
+        }
+        .features {
+            flex: 1;
+            padding-left: 20px;
+        }
+        .cta {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            text-decoration: none;
+            background: var(--accent);
+            color: black;
+            font-weight: 700;
+            padding: 12px 24px;
+            border-radius: 4px;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .cta:hover {
+            opacity: 0.85;
+        }
+        .card.selected .cta {
+            background: #333;
+            color: #fff;
+        }
+        .status {
+            text-align: center;
+            min-height: 1.5em;
+            margin-top: 24px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="head">
+            <h1>Pricing table</h1>
+            <p>Choose the plan that works best for you. Upgrade any time.</p>
+
+            <div class="billing" role="group" aria-label="Billing period">
+                <button type="button" data-billing="monthly" aria-pressed="true">Monthly</button>
+                <button type="button" data-billing="yearly" aria-pressed="false">Yearly (save 20%)</button>
+            </div>
+        </div>
+
+        <div class="grid">
+            <article class="card" data-plan="Basic" data-price="2.99">
+                <div class="plan">Basic</div>
+                <div class="price">
+                    <div class="amount">$2.99</div>
+                    <div class="period">/month</div>
+                </div>
+                <p class="blurb">Great for trying things out and small static sites</p>
+                <ul class="features">
+                    <li>1 project</li>
+                    <li>Community support</li>
+                    <li>Basic analytics</li>
+                    <li>Email reports (monthly)</li>
+                </ul>
+                <a href="#" class="cta">Get started</a>
+            </article>
+
+            <article class="card" data-plan="Pro" data-price="9.99">
+                <div class="badge">POPULAR</div>
+                <div class="plan">Pro</div>
+                <div class="price">
+                    <div class="amount">$9.99</div>
+                    <div class="period">/month</div>
+                </div>
+                <p class="blurb">Perfect for freelancers and growing businesses / growing projects</p>
+                <ul class="features">
+                    <li>Unlimited projects</li>
+                    <li>Priority support</li>
+                    <li>Advanced analytics</li>
+                    <li>Custom reports</li>
+                </ul>
+                <a href="#" class="cta">Choose Pro</a>
+            </article>
+
+            <article class="card" data-plan="Premium" data-price="29.99">
+                <div class="plan">Premium</div>
+                <div class="price">
+                    <div class="amount">$29.99</div>
+                    <div class="period">/month</div>
+                </div>
+                <p class="blurb">For large teams and organizations with advanced needs</p>
+                <ul class="features">
+                    <li>Team seats</li>
+                    <li>24/7 support</li>
+                    <li>Workshop collaboration</li>
+                    <li>Custom domains</li>
+                </ul>
+                <a href="#" class="cta">Choose Premium</a>
+            </article>
+        </div>
+
+        <p class="status" id="status" aria-live="polite"></p>
+    </div>
+
+    <script>
+        const YEARLY_DISCOUNT = 0.20;
+
+        const cards = document.querySelectorAll('.card');
+        const billingButtons = document.querySelectorAll('.billing button');
+        const status = document.getElementById('status');
+
+        let billing = 'monthly';
+        let selectedPlan = null;
+
+        const defaultLabels = {};
+        cards.forEach(card => {
+            defaultLabels[card.dataset.plan] = card.querySelector('.cta').textContent;
+        });
+
+        function priceFor(card) {
+            const monthly = parseFloat(card.dataset.price);
+            return billing === 'yearly'
+                ? monthly * 12 * (1 - YEARLY_DISCOUNT)
+                : monthly;
+        }
+
+        function render() {
+            cards.forEach(card => {
+                const price = priceFor(card);
+                card.querySelector('.amount').textContent = '$' + price.toFixed(2);
+                card.querySelector('.period').textContent =
+                    billing === 'yearly' ? '/year' : '/month';
+
+                const isSelected = card.dataset.plan === selectedPlan;
+                card.classList.toggle('selected', isSelected);
+                card.querySelector('.cta').textContent =
+                    isSelected ? 'Selected' : defaultLabels[card.dataset.plan];
+            });
+
+            if (selectedPlan) {
+                const card = [...cards].find(c => c.dataset.plan === selectedPlan);
+                const period = billing === 'yearly' ? 'year' : 'month';
+                status.textContent =
+                    `You selected ${selectedPlan} at $${priceFor(card).toFixed(2)} per ${period}.`;
+            }
+        }
+
+        
+        billingButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                billing = button.dataset.billing;
+                billingButtons.forEach(b =>
+                    b.setAttribute('aria-pressed', String(b === button)));
+                render();
+            });
+        });
+
+        cards.forEach(card => {
+            card.addEventListener('click', event => {
+                event.preventDefault(); 
+                selectedPlan = card.dataset.plan;
+                render();
+            });
+        });
+    </script>
+</body>
+</html>
